@@ -26,12 +26,10 @@ FROM tomcat:10.1-jdk17-temurin
 RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /build/web /usr/local/tomcat/webapps/ROOT
 
-COPY start.sh /start.sh
 RUN groupadd -r vitalboost && useradd -r -g vitalboost -s /usr/sbin/nologin vitalboost && \
-    chmod +x /start.sh && \
-    chown -R vitalboost:vitalboost /usr/local/tomcat /start.sh
+    chown -R vitalboost:vitalboost /usr/local/tomcat
 
 USER vitalboost
 
 EXPOSE 8080
-CMD ["/start.sh"]
+CMD ["catalina.sh", "run"]
